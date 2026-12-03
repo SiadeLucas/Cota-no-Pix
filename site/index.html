@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cota no Pix · Do Pix à cota em 60 segundos</title>
+  <meta name="description" content="Cota no Pix: um Pix vira a sua cota tokenizada em menos de 60 segundos, sem senha, sem 12 palavras e sem gás. Hacklab Glina 2026 · Desafio 08." />
+  <meta property="og:title" content="Cota no Pix · Carteira invisível, controle visível." />
+  <meta property="og:description" content="Um Pix vira a sua cota em menos de 60 segundos. Hacklab Glina 2026 · Desafio 08." />
+  <meta property="og:image" content="assets/screens/t5-recibo.png" />
+  <meta name="theme-color" content="#0f0e0d" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#inicio" aria-label="Cota no Pix, início">
+        <svg class="brand__icon" viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="24" fill="#8c5a3c"/><circle cx="44" cy="44" r="26.4" fill="#fff"/><g stroke="#8c5a3c" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M33.7 54.3 L53.5 34.5 M39.6 33.7 L54.3 33.7 L54.3 48.4"/></g></svg>
+        <span>Cota no Pix</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Seções">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#historico">Histórico</a>
+        <a href="#transparencia">Transparência</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <a class="btn btn--primary btn--sm topbar__cta" href="#simulador">Simular agora</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== INÍCIO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"><i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i><i class="grid-lines"></i><i class="grain"></i></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title">Um Pix vira a sua cota em <em>menos de 60&nbsp;segundos.</em></h1>
+          <p class="hero__lead">Do Pix até uma cota tokenizada que é da pessoa de verdade, pensado para quem quer investir em dólar e nunca mexeu com cripto. A pessoa entra com o rosto, paga um Pix e recebe o recibo.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="#simulador">Começar a simulação <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--glass btn--lg" href="#video"><span class="play" aria-hidden="true">▶</span> Assistir ao pitch</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="halo"></div>
+          <div class="phone phone--hero">
+            <div class="phone__notch"></div>
+            <div class="phone__screen" id="heroScreens">
+              <img src="assets/screens/t00-inicio.png" alt="" class="is-active" />
+              <img src="assets/screens/t1b-face-id.png" alt="" />
+              <img src="assets/screens/c3-escolha-onde-investir.png" alt="" />
+              <img src="assets/screens/t2-valor.png" alt="" />
+              <img src="assets/screens/t3-pagar.png" alt="" />
+              <img src="assets/screens/t4b-aguardando-cotas-a-caminho.png" alt="" />
+              <img src="assets/screens/t5-recibo.png" alt="" />
+            </div>
+          </div>
+          <div class="float float--a"><span class="float__ic">◉</span><div><b>Face ID</b><small>passkey no chip do celular</small></div></div>
+          <div class="float float--b"><span class="float__ic float__ic--ok">✓</span><div><b>Pix confirmado</b><small>processado uma única vez</small></div></div>
+          <div class="float float--c"><span class="float__ic float__ic--clock">⏱</span><div><b>Tudo em 22 s</b><small>do toque ao recibo</small></div></div>
+        </div>
+      </div>
+
+      <!-- A operação em 60 segundos -->
+      <div class="container">
+        <div class="sixty glass reveal">
+          <div class="sixty__head">
+            <div>
+              <p class="kicker kicker--light">A operação em 60 segundos</p>
+              <h2 class="sixty__title">Cada passo tem um orçamento de tempo</h2>
+            </div>
+            <div class="sixty__total"><span data-count="49">49</span><small>segundos de 60</small></div>
+          </div>
+          <div class="sixty__bar" id="sixtyBar" role="img" aria-label="Entrar 7 s, escolher o ativo 6 s, valor 7 s, pagar o Pix 14 s, confirmação até 10 s, recibo 5 s. Total 49 de 60 segundos."></div>
+          <div class="sixty__legend" id="sixtyLegend"></div>
+          <div class="stats">
+            <div class="stat"><b><span data-count="37">37</span> s</b><span>jornada completa no navegador, de "Criar conta" ao recibo</span></div>
+            <div class="stat"><b><span data-count="22.4" data-decimals="1">22,4</span> s</b><span>take contínuo do vídeo, sem cortes, com cronômetro</span></div>
+            <div class="stat"><b>~<span data-count="2">2</span> s</b><span>do pedido ao recibo; compra na rede em ~1 s</span></div>
+            <div class="stat"><b>1,6–2,1 s</b><span>da confirmação da venda ao Pix de volta</span></div>
+          </div>
+          <p class="sixty__foot">Medido em 30/11/2026 na Base Sepolia (rede de teste). Início: o toque em "Já tenho conta". Fim: o recibo na tela.</p>
+        </div>
+      </div>
+
+      <div class="marquee" aria-label="Tecnologias">
+        <div class="marquee__track">
+          <span>Passkeys · WebAuthn</span><span>Coinbase Smart Wallet</span><span>ERC-4337</span><span>Base Sepolia</span><span>Uniswap V3</span><span>Solidity · Foundry</span><span>OpenZeppelin</span><span>Next.js</span><span>Fastify</span><span>viem</span><span>TypeScript</span>
+          <span aria-hidden="true">Passkeys · WebAuthn</span><span aria-hidden="true">Coinbase Smart Wallet</span><span aria-hidden="true">ERC-4337</span><span aria-hidden="true">Base Sepolia</span><span aria-hidden="true">Uniswap V3</span><span aria-hidden="true">Solidity · Foundry</span><span aria-hidden="true">OpenZeppelin</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">Fastify</span><span aria-hidden="true">viem</span><span aria-hidden="true">TypeScript</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vídeo -->
+    <section class="sheet sheet--ink" id="video">
+      <div class="container video-wrap">
+        <div class="video-wrap__copy reveal">
+          <p class="kicker kicker--light">Pitch · 2:55</p>
+          <h2 class="title title--light">Veja a jornada real, <em>sem cortes</em></h2>
+          <p class="lead lead--light">A pessoa entra com a digital, paga R$ 510 pela cota do fundo global e recebe o recibo. Depois vende Bitcoin e o Pix volta em cerca de dois segundos.</p>
+          <ol class="chapters">
+            <li><span>00:00</span> O problema: quem desiste de investir</li>
+            <li><span>00:32</span> Chave, conversão e confiança</li>
+            <li><span>01:14</span> O app real, cotas e moedas digitais</li>
+            <li><span>02:27</span> Por que importa: a moeda é sua</li>
+          </ol>
+        </div>
+        <div class="video-frame reveal" id="videoFrame"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 01 · COMO FUNCIONA ===================== -->
+    <section class="sheet sheet--light" id="como-funciona">
+      <div class="container">
+        <header class="shead reveal">
+          <div>
+            <p class="kicker"><span class="num">01</span> Como funciona</p>
+            <h2 class="title">Resolvemos <em>três problemas</em> ao mesmo tempo.</h2>
+          </div>
+          <p class="lead">Para a cota ser da pessoa, ela precisa ter a conta e autorizar. Para parecer um app de banco, nenhum termo técnico pode aparecer.</p>
+        </header>
+
+        <div class="bento">
+          <article class="bcard bcard--key spot reveal">
+            <div class="bcard__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 1 1 3.9-5H22v3h-2v3h-3v-3h-6.1A4 4 0 0 1 7 14Zm0-2.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+            </div>
+            <p class="bcard__n">01 · A chave</p>
+            <h3>O seu rosto é a chave</h3>
+            <p>O Face ID cria uma passkey guardada no chip do celular. Ela é a única dona de uma conta inteligente. Não existe senha para vazar nem palavras para perder.</p>
+            <p class="mono-tag">WebAuthn · P-256 · Smart Wallet · ERC-4337</p>
+          </article>
+          <article class="bcard bcard--dark spot reveal">
+            <div class="bcard__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h11l-3-3 1.4-1.4L19.8 9l-6.4 6.4L12 14l3-3H4V7Zm16 10H9l3 3-1.4 1.4L4.2 15l6.4-6.4L12 10l-3 3h11v4Z"/></svg>
+            </div>
+            <p class="bcard__n">02 · A conversão</p>
+            <h3>Um Pix, uma transação</h3>
+            <p>Com o Pix confirmado, o valor vira real digital e, numa única transação tudo ou nada, é trocado e entregue como cota na conta da pessoa. O gás é por nossa conta.</p>
+            <p class="mono-tag">Webhook HMAC · settleBuy · Uniswap V3</p>
+          </article>
+          <article class="bcard spot reveal">
+            <div class="bcard__ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+            </div>
+            <p class="bcard__n">03 · A confiança</p>
+            <h3>O que você lê é o que você autoriza</h3>
+            <p>Para vender, o app escreve em português quanto vende, o mínimo que recebe e o prazo. O resumo dessa frase vai gravado na ordem e é conferido antes do Pix sair.</p>
+            <p class="mono-tag">renderSell() · textHash = keccak256(frase)</p>
+          </article>
+        </div>
+
+        <!-- Jornada com celular fixo -->
+        <div class="subhead reveal">
+          <h3>A jornada, do jeito que a pessoa vê</h3>
+          <p>Toque em uma etapa ou role a página.</p>
+        </div>
+        <div class="journey" id="journey">
+          <div class="journey__stage">
+            <div class="phone phone--journey">
+              <div class="phone__notch"></div>
+              <div class="phone__screen" id="journeyScreens">
+                <img src="assets/screens/t1b-face-id.png" alt="Tela de confirmação com Face ID" class="is-active" loading="lazy" />
+                <img src="assets/screens/c3-escolha-onde-investir.png" alt="Lista de ativos com a Cota Fundo Global em destaque" loading="lazy" />
+                <img src="assets/screens/t2-valor.png" alt="Tela para digitar o valor" loading="lazy" />
+                <img src="assets/screens/t3-pagar.png" alt="Tela de pagamento com Pix" loading="lazy" />
+                <img src="assets/screens/t4b-aguardando-cotas-a-caminho.png" alt="Tela de acompanhamento: cotas a caminho" loading="lazy" />
+                <img src="assets/screens/t5-recibo.png" alt="Recibo com valor pago, cotas recebidas e câmbio" loading="lazy" />
+              </div>
+            </div>
+            <div class="journey__meter"><span id="journeyClock">7 s</span><small>tempo acumulado</small></div>
+          </div>
+          <ol class="journey__steps" id="journeySteps">
+            <li class="jstep is-active" data-i="0" data-acc="7"><button type="button"><span class="jstep__n">1</span><span class="jstep__body"><b>Entrar com o rosto</b><span>Face ID ou digital. A conta na rede é criada em segundo plano, sem a pessoa perceber.</span></span><span class="jstep__t">7 s</span></button></li>
+            <li class="jstep" data-i="1" data-acc="13"><button type="button"><span class="jstep__n">2</span><span class="jstep__body"><b>Escolher onde investir</b><span>A cota do fundo em destaque. As moedas vêm em ordem alfabética, sem recomendação.</span></span><span class="jstep__t">6 s</span></button></li>
+            <li class="jstep" data-i="2" data-acc="20"><button type="button"><span class="jstep__n">3</span><span class="jstep__body"><b>Informar o valor</b><span>A estimativa aparece na hora, com proteção de preço de 1%.</span></span><span class="jstep__t">7 s</span></button></li>
+            <li class="jstep" data-i="3" data-acc="34"><button type="button"><span class="jstep__n">4</span><span class="jstep__body"><b>Pagar o Pix</b><span>Cobrança de demonstração, com QR fictício, paga no banco simulado.</span></span><span class="jstep__t">14 s</span></button></li>
+            <li class="jstep" data-i="4" data-acc="36"><button type="button"><span class="jstep__n">5</span><span class="jstep__body"><b>Acompanhar</b><span>Confirmando pagamento, cotas a caminho, pronto. Cada estado tem seu próprio texto.</span></span><span class="jstep__t">~2 s</span></button></li>
+            <li class="jstep" data-i="5" data-acc="41"><button type="button"><span class="jstep__n">6</span><span class="jstep__body"><b>Recibo</b><span>O que pagou, quantas cotas recebeu, o câmbio usado e onde conferir.</span></span><span class="jstep__t">5 s</span></button></li>
+          </ol>
+        </div>
+
+        <!-- Fluxograma -->
+        <div class="subhead reveal">
+          <h3>Por trás da tela</h3>
+          <div class="seg-tabs" role="tablist" aria-label="Fluxos">
+            <button role="tab" class="flow-tab is-active" aria-selected="true" data-flow="compra">Compra · Pix → cota</button>
+            <button role="tab" class="flow-tab" aria-selected="false" data-flow="venda">Venda · cota → Pix</button>
+          </div>
+        </div>
+        <div class="flow reveal" id="flow-compra">
+          <div class="flow__lane"><span class="lane-tag lane-tag--app">Celular</span>
+            <div class="node"><b>Face ID</b><small>passkey assina o desafio de uso único</small></div>
+            <div class="node"><b>Valor + cotação</b><small>QuoterV2 · mínimo = cotação − 1%</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--sim">Pix simulado</span>
+            <div class="node"><b>Cobrança criada</b><small>PUT /cob/{txid} · vence em 600 s</small></div>
+            <div class="node"><b>Banco simulado paga</b><small>gera o endToEndId</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--api">API</span>
+            <div class="node"><b>Webhook HMAC</b><small>assinatura + janela de 300 s</small></div>
+            <div class="node node--key"><b>Idempotência</b><small>endToEndId único · 1 cobrança = 1 pedido</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--chain">Base Sepolia</span>
+            <div class="node node--key"><b>settleBuy(issuanceId…)</b><small>recusa issuanceId repetido</small></div>
+            <div class="node"><b>BRLx → USDx → ativo</b><small>Uniswap V3 oficial, tudo ou nada</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--app">Celular</span>
+            <div class="node node--ok"><b>Recibo</b><small>só em RECEIPT_READY</small></div>
+          </div>
+        </div>
+        <div class="flow reveal" id="flow-venda" hidden>
+          <div class="flow__lane"><span class="lane-tag lane-tag--app">Celular</span>
+            <div class="node node--key"><b>Frase em português</b><small>renderSell() → textHash</small></div>
+            <div class="node"><b>Confirmar com Face ID</b><small>assina a operação inteira</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--api">API</span>
+            <div class="node"><b>EntryPoint.handleOps</b><small>ERC-4337 · gás pago por nós</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--chain">Base Sepolia</span>
+            <div class="node"><b>Smart account confere</b><small>assinatura P-256 na rede</small></div>
+            <div class="node"><b>OffRampRouter.sell</b><small>evento SellRequested com textHash</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--api">Conferência</span>
+            <div class="node node--key"><b>Frase e mínimo</b><small>o evento precisa bater com o que foi lido</small></div>
+          </div>
+          <div class="flow__arrow" aria-hidden="true"></div>
+          <div class="flow__lane"><span class="lane-tag lane-tag--sim">Pix simulado</span>
+            <div class="node node--ok"><b>Pix de volta</b><small>1 por venda · ~2 s</small></div>
+          </div>
+        </div>
+
+        <!-- Conceitos -->
+        <div class="subhead reveal">
+          <h3>Conceitos principais</h3>
+          <div class="chips-filter" id="conceptFilter" role="group" aria-label="Filtrar conceitos">
+            <button class="cfilter is-active" data-cat="conta">Conta</button>
+            <button class="cfilter" data-cat="pix">Pix</button>
+            <button class="cfilter" data-cat="rede">Rede</button>
+            <button class="cfilter" data-cat="confianca">Confiança</button>
+          </div>
+        </div>
+        <div class="concepts" id="concepts"></div>
+
+      </div>
+    </section>
+
+    <!-- ===================== 02 · COMPARATIVO ===================== -->
+    <section class="sheet sheet--sand" id="comparativo">
+      <div class="container">
+        <header class="shead reveal">
+          <div>
+            <p class="kicker"><span class="num">02</span> O nosso jeito × o jeito tradicional</p>
+            <h2 class="title">Mesmo objetivo, <em>caminhos muito diferentes</em></h2>
+          </div>
+          <p class="lead">Quem quer investir em dólar ou em cripto hoje passa por uma corretora e, para a moeda ser sua, por uma carteira com 12 palavras. Veja, lado a lado, o que muda.</p>
+        </header>
+
+        <div class="vs reveal" id="vs">
+          <!-- cabeçalho das duas metades -->
+          <div class="vs__row vs__row--head">
+            <div class="vs__cell vs__cell--ours">
+              <p class="vs__tag"><span class="vs__logo" aria-hidden="true"><svg viewBox="0 0 88 88"><rect width="88" height="88" rx="24" fill="#8c5a3c"/><circle cx="44" cy="44" r="26.4" fill="#fff"/><g stroke="#8c5a3c" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M33.7 54.3 L53.5 34.5 M39.6 33.7 L54.3 33.7 L54.3 48.4"/></g></svg></span>O nosso jeito</p>
+              <h3>Cota no Pix</h3>
+              <div class="race race--ours" aria-label="3 passos, pronto em 22 segundos">
+                <p class="race__end race__end--ok">✓ Pronto em 22 s</p>
+              </div>
+              <div class="vs__score">
+                <div><b><span data-count="3">3</span></b><small>passos</small></div>
+                <div><b><span data-count="22">22</span> s</b><small>do toque ao recibo</small></div>
+                <div><b><span data-count="0">0</span></b><small>palavras para guardar</small></div>
+              </div>
+            </div>
+            <div class="vs__cell vs__cell--theirs">
+              <p class="vs__tag">O jeito tradicional</p>
+              <h3>Corretora + carteira</h3>
+              <div class="race race--theirs" aria-label="6 passos, a pessoa desiste no meio">
+                <p class="race__end race__end--bad">✗ A pessoa desiste no meio</p>
+              </div>
+              <div class="vs__score">
+                <div><b><span data-count="6">6</span></b><small>passos</small></div>
+                <div><b>min a h</b><small>e vários apps</small></div>
+                <div><b><span data-count="12">12</span></b><small>palavras num papel</small></div>
+              </div>
+            </div>
+            <span class="vs__badge" aria-hidden="true">VS</span>
+          </div>
+
+          <div id="vsRows"></div>
+
+          <div class="vs__row vs__row--foot">
+            <div class="vs__cell vs__cell--ours">
+              <p>Um Pix, uma cota que é dela, sem nenhum termo técnico.</p>
+              <a class="btn btn--primary" href="#simulador">Ver o nosso jeito funcionando <span class="btn__arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="vs__cell vs__cell--theirs">
+              <p>Cada termo técnico na tela é um ponto de abandono. Para a maioria das pessoas, o investimento termina no primeiro passo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · SIMULADOR ===================== -->
+    <section class="sheet sheet--ink" id="simulador">
+      <div class="container">
+        <header class="shead shead--light reveal">
+          <div>
+            <p class="kicker kicker--light"><span class="num">03</span> Simulador</p>
+            <h2 class="title title--light">Faça uma operação e veja <em>cada etapa por dentro</em></h2>
+          </div>
+          <p class="lead lead--light">Roda no seu navegador com a cotação do app (0,3% por troca e proteção de 1%), a assinatura HMAC do webhook, o <code>issuanceId = keccak256(txid)</code> e a frase de venda do <code>renderSell()</code>. Valores fictícios; nada vai para a rede.</p>
+        </header>
+
+        <div class="seg-tabs seg-tabs--dark" role="tablist" aria-label="Tipo de operação">
+          <button role="tab" class="sim-tab is-active" aria-selected="true" data-tab="comprar">Comprar com Pix</button>
+          <button role="tab" class="sim-tab" aria-selected="false" data-tab="vender">Vender e receber Pix</button>
+        </div>
+
+        <div class="sim">
+          <div class="sim__forms">
+            <form class="sim__form panel" id="buyForm" novalidate>
+              <fieldset>
+                <legend><span class="step-dot">1</span> Onde investir</legend>
+                <div class="assets" id="assetPicker"></div>
+              </fieldset>
+              <fieldset>
+                <legend><span class="step-dot">2</span> Quanto</legend>
+                <div class="amount">
+                  <span>R$</span>
+                  <input id="buyAmount" inputmode="decimal" autocomplete="off" value="510,00" aria-describedby="buyHint" aria-label="Valor em reais" />
+                </div>
+                <div class="quick" id="quickAmounts"></div>
+                <p class="hint" id="buyHint">Mínimo R$ 10,00 · até 2 casas decimais.</p>
+                <div class="quote" id="buyQuote" aria-live="polite"></div>
+              </fieldset>
+              <fieldset>
+                <legend><span class="step-dot">3</span> Cenário</legend>
+                <div class="select"><select id="scenario" aria-describedby="scenarioHint"></select></div>
+                <p class="hint" id="scenarioHint"></p>
+              </fieldset>
+              <button class="btn btn--primary btn--block btn--lg" type="submit" id="runBuy">Pagar com Pix e simular</button>
+            </form>
+
+            <form class="sim__form panel" id="sellForm" novalidate hidden>
+              <fieldset>
+                <legend><span class="step-dot">1</span> O que vender</legend>
+                <div class="assets" id="sellPicker"></div>
+                <p class="hint" id="sellHolding"></p>
+              </fieldset>
+              <fieldset>
+                <legend><span class="step-dot">2</span> Quanto</legend>
+                <div class="amount amount--asset">
+                  <input id="sellAmount" inputmode="decimal" autocomplete="off" aria-label="Quantidade" />
+                  <span id="sellUnit">BTC</span>
+                </div>
+                <div class="quick" id="sellQuick"></div>
+                <div class="quote" id="sellQuoteBox" aria-live="polite"></div>
+              </fieldset>
+              <fieldset>
+                <legend><span class="step-dot">3</span> Frase de autorização</legend>
+                <div class="intent" id="intentBox"><p class="intent__label">Frase de autorização</p><p id="intentText">—</p></div>
+                <p class="mono small" id="intentHash"></p>
+              </fieldset>
+              <fieldset>
+                <legend><span class="step-dot">4</span> Cenário</legend>
+                <div class="mode" role="radiogroup" aria-label="Cenário da venda">
+                  <label class="mode__opt mode__opt--ok"><input type="radio" name="sellMode" value="normal" id="sellNormal" checked autocomplete="off" /><span><b>Venda normal</b><small>Tudo confere e o Pix volta.</small></span></label>
+                  <label class="mode__opt mode__opt--bad"><input type="radio" name="sellMode" value="ataque" id="tamper" autocomplete="off" /><span><b>Simular ataque</b><small>O servidor troca o mínimo por R$ 0,01. A venda deve ser cancelada.</small></span></label>
+                </div>
+              </fieldset>
+              <button class="btn btn--primary btn--block btn--lg" type="submit" id="runSell">Confirmar com Face ID</button>
+            </form>
+          </div>
+
+          <div class="sim__run">
+            <div class="run-head">
+              <div class="clock"><span class="clock__label">Cronômetro da jornada</span><span class="clock__value" id="clock">0,0 s</span><span class="clock__sub">tempo simulado da jornada · espaço pausa</span></div>
+              <div class="state-pill" id="statePill">Aguardando</div>
+            </div>
+            <div class="pace" aria-label="Ritmo da simulação">
+              <div class="pace__actions">
+                <button type="button" class="pace__btn" id="pausePlay" aria-pressed="false">❚❚ Pausar</button>
+                <button type="button" class="pace__btn" id="skipEnd">Pular para o fim</button>
+              </div>
+            </div>
+            <ol class="phases" id="phases" aria-label="Etapas da jornada"></ol>
+            <div class="actors" id="actors" aria-hidden="true">
+              <i class="actors__line"></i><i class="actors__dot"></i>
+              <div class="actor" data-who="app"><span class="actor__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><b>Celular</b></div>
+              <div class="actor" data-who="pix"><span class="actor__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3.5 20.5h17"/></svg></span><b>Pix simulado</b></div>
+              <div class="actor" data-who="api"><span class="actor__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.25h.01M8 16.75h.01"/></svg></span><b>API</b></div>
+              <div class="actor" data-who="chain"><span class="actor__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.66 0l2.83-2.83a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0L5.5 12.83a4 4 0 0 0 5.66 5.66l1-1"/></svg></span><b>Rede (Base)</b></div>
+              <div class="actor" data-who="ver"><span class="actor__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.4 3 8.2 7 9.5 4-1.3 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><b>Verificador</b></div>
+            </div>
+            <div class="run-body">
+              <div class="phone phone--sim" aria-live="polite">
+                <div class="phone__notch"></div>
+                <div class="phone__screen phone__screen--ui" id="simScreen"></div>
+              </div>
+              <div class="run-side">
+                <div class="caption" aria-live="polite">
+                  <p class="caption__label">Em português simples</p>
+                  <p class="caption__text is-in" id="captionText">Escolha o ativo, o valor e um cenário, e toque em “Pagar com Pix e simular”. Aqui aparece, sem termos técnicos, o que está acontecendo a cada momento.</p>
+                </div>
+                <div class="console" aria-label="Por trás da tela">
+                  <div class="console__head"><span class="console__dots"><i></i><i></i><i></i></span>Por trás da tela <small>· versão técnica</small></div>
+                  <ol class="console__log" id="log"><li class="log--muted">Escolha os dados e inicie a simulação.</li></ol>
+                </div>
+              </div>
+            </div>
+            <div class="result" id="result" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · DASHBOARD ===================== -->
+    <section class="sheet sheet--light" id="dashboard">
+      <div class="container">
+        <header class="shead reveal">
+          <div>
+            <p class="kicker"><span class="num">04</span> Dashboard</p>
+            <h2 class="title">Resumo da sua <em>demonstração</em></h2>
+          </div>
+          <div class="shead__side">
+            <p class="lead">Atualiza a cada operação do simulador. As três primeiras são exemplos, para o painel não começar vazio.</p>
+            <button class="btn btn--outline btn--sm" id="resetDemo" type="button">↺ Recomeçar demonstração</button>
+          </div>
+        </header>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="dash">
+          <article class="card spot reveal">
+            <h3 class="card__title">Carteira por ativo <small>valor de venda estimado</small></h3>
+            <div class="donut-wrap"><div id="donut"></div><ul class="legend" id="donutLegend"></ul></div>
+          </article>
+          <article class="card spot reveal">
+            <h3 class="card__title">Tempo de cada jornada <small>limite de 60 s</small></h3>
+            <div id="barChart"></div>
+          </article>
+          <article class="card spot reveal">
+            <h3 class="card__title">Onde o tempo vai <small>média por etapa</small></h3>
+            <div id="stackChart"></div>
+          </article>
+          <article class="card spot reveal">
+            <h3 class="card__title">Situação atual</h3>
+            <div id="status"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · HISTÓRICO ===================== -->
+    <section class="sheet sheet--sand" id="historico">
+      <div class="container">
+        <header class="shead reveal">
+          <div>
+            <p class="kicker"><span class="num">05</span> Histórico de operações</p>
+            <h2 class="title">Tudo o que foi feito, com <em>data, valor e estado</em></h2>
+          </div>
+          <div class="shead__side">
+            <div class="seg-tabs filters" role="group" aria-label="Filtrar operações">
+              <button class="filter is-active" data-filter="todas">Todas</button>
+              <button class="filter" data-filter="compra">Compras</button>
+              <button class="filter" data-filter="venda">Vendas</button>
+              <button class="filter" data-filter="falha">Falhas</button>
+            </div>
+          </div>
+        </header>
+        <div class="table-wrap card reveal">
+          <table class="table" id="historyTable">
+            <thead><tr><th>Data</th><th>Comprovante</th><th>Tipo</th><th>Ativo</th><th class="num">Valor</th><th class="num">Quantidade</th><th>Estado</th><th class="num">Tempo</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty" id="historyEmpty" hidden>Nenhuma operação neste filtro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 · TRANSPARÊNCIA ===================== -->
+    <section class="sheet sheet--light" id="transparencia">
+      <div class="container">
+        <header class="shead reveal">
+          <div>
+            <p class="kicker"><span class="num">06</span> Blockchain e transparência</p>
+            <h2 class="title">Qualquer pessoa confere. <em>Ninguém precisa confiar</em> só na nossa palavra.</h2>
+          </div>
+          <p class="lead">Os contratos abaixo estão implantados de verdade na Base Sepolia e abrem no explorador público. As operações do simulador ficam só no seu navegador e aparecem marcadas como simuladas.</p>
+        </header>
+
+        <div class="subhead reveal"><h3>Contratos na rede de teste</h3></div>
+        <div class="contracts" id="contracts"></div>
+
+        <div class="subhead reveal"><h3>Registros das transações</h3></div>
+        <div class="table-wrap card reveal">
+          <table class="table table--mono" id="txTable">
+            <thead><tr><th>Comprovante</th><th>Evento</th><th>Identificador</th><th>Transação</th><th>Bloco</th><th>Validação</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="audit reveal">
+          <div class="audit__head">
+            <div>
+              <h3>Trilha de auditoria encadeada</h3>
+              <p class="muted">Cada registro guarda o hash do anterior: <code>hash = sha256(prevHash + payloadHash + seq)</code>. Alterar um registro quebra a cadeia daquele ponto em diante.</p>
+            </div>
+            <div class="audit__btns">
+              <button class="btn btn--primary btn--sm" id="verifyChain" type="button">Verificar integridade</button>
+              <button class="btn btn--glass btn--sm" id="tamperChain" type="button">Simular adulteração</button>
+            </div>
+          </div>
+          <div class="audit__result" id="chainResult" aria-live="polite"></div>
+          <ol class="chain" id="chain"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 · SOBRE ===================== -->
+    <section class="sheet sheet--sand" id="sobre">
+      <div class="container">
+        <header class="shead reveal">
+          <div>
+            <p class="kicker"><span class="num">07</span> Sobre o projeto</p>
+            <h2 class="title">Uma camada que o banco coloca <em>dentro do app que você já usa</em></h2>
+          </div>
+        </header>
+
+        <div class="about">
+          <article class="card spot reveal">
+            <p class="kicker">Objetivo</p>
+            <p class="about__text">Simular o trajeto completo do Desafio 08, desde o acesso por biometria, pagamento utilizando o Pix e emissão da cota tokenizada na rede de teste em menos de 60 segundos, sem exigir taxas de gás, palavras de recuperação ou blockchain. No fluxo de retorno, a venda também é autorizada de forma simples com confirmação explícita em texto.</p>
+          </article>
+          <article class="card spot reveal">
+            <p class="kicker">Problema que resolve</p>
+            <p class="about__text">Quem quer proteger as economias em dólar dá de cara com uma carteira digital, 12 palavras para guardar num papel, gás e mensagens técnicas. Cada termo técnico é um ponto de abandono e, para a maioria das pessoas, o investimento termina ali. Em apps custodiais, a pessoa vê um saldo, mas quem guarda a moeda é a instituição.</p>
+          </article>
+          <article class="card card--brown reveal">
+            <p class="kicker kicker--light">A diferença</p>
+            <div class="custody">
+              <div><b>App custodial</b><p>Você vê um saldo. A instituição guarda e move a moeda.</p></div>
+              <div><b>Cota no Pix</b><p>A moeda está na sua conta. Só a sua passkey autoriza. Qualquer pessoa confere no registro público.</p></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="subhead reveal"><h3>Tecnologias utilizadas</h3></div>
+        <div class="tech" id="tech"></div>
+
+        <div class="subhead reveal"><h3>Caminho para virar um app real</h3></div>
+        <div class="road reveal">
+          <div class="road__row"><span>BRLx fictício, emitido pelo nosso router</span><i>→</i><b>Stablecoin de real de parceiro regulado</b></div>
+          <div class="road__row"><span>Pools próprios na Base Sepolia</span><i>→</i><b>Agregador sobre Uniswap V3 / PancakeSwap V3 na mainnet, pelo mesmo IDexAdapter</b></div>
+          <div class="road__row"><span>PSP Pix simulado com HMAC</span><i>→</i><b>PSP com a API Pix oficial (mTLS)</b></div>
+          <div class="road__row"><span>API fazendo papel de bundler</span><i>→</i><b>Bundler + paymaster de terceiros</b></div>
+          <div class="road__row"><span>Sem licença</span><i>→</i><b>Autorização de prestador de serviços de ativos virtuais (Lei 14.478/2022)</b></div>
+        </div>
+
+        <div class="subhead reveal" id="equipe"><h3>Equipe responsável</h3></div>
+        <div class="team" id="team"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__cta reveal">
+        <h2 class="title title--light">Carteira invisível, <em>controle visível.</em></h2>
+        <a class="btn btn--primary btn--lg" href="#simulador">Fazer uma simulação <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="#inicio">
+            <svg class="brand__icon" viewBox="0 0 88 88" aria-hidden="true"><rect width="88" height="88" rx="24" fill="#c9967a"/><circle cx="44" cy="44" r="26.4" fill="#141311"/><g stroke="#c9967a" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M33.7 54.3 L53.5 34.5 M39.6 33.7 L54.3 33.7 L54.3 48.4"/></g></svg>
+            <span>Cota no Pix</span>
+          </a>
+          <p class="muted-light">Hacklab Glina 2026 · Desafio 08<br>Do Pix à cota em 60 segundos</p>
+        </div>
+        <div>
+          <h4>Projeto</h4>
+          <ul>
+            <li><a id="lnkGithub" href="#" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a id="lnkCodigo" href="#" target="_blank" rel="noopener">Código do Cota no Pix</a></li>
+            <li><a id="lnkDesafio" href="#" target="_blank" rel="noopener">Enunciado do desafio</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="#equipe">Equipe</a></li>
+          </ul>
+        </div>
+        <div class="footer__legal">
+          <h4>Avisos legais</h4>
+          <p>Projeto acadêmico do Hacklab Glina 2026. <b>Tudo é fictício:</b> dados sintéticos, Pix simulado, custódia simulada e ativos de teste na Base Sepolia, sem valor real. Nenhum investimento é oferecido e nada aqui é recomendação. O cenário não descreve produtos, taxas ou políticas reais da Glina.</p>
+          <p>Fonte Inter e Instrument Serif sob SIL Open Font License. Componentes de terceiros listados no THIRD_PARTY.md do repositório.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detalhes da operação -->
+  <dialog class="modal" id="opModal" aria-labelledby="opModalTitle">
+    <div class="modal__inner">
+      <button class="modal__close" id="opModalClose" aria-label="Fechar">×</button>
+      <div id="opModalBody"></div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/crypto.js"></script>
+  <script src="js/market.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
