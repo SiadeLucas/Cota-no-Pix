@@ -1,0 +1,19 @@
+/* tokens.css is exported from design/cota-no-pix.figcraft (variable.export, format tailwind).
+   Do not edit it by hand: change the variables in FigCraft and export again. */
+@import "./tokens.css";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  font-size: 100%; /* respects the user's text size setting */
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.45;
+}

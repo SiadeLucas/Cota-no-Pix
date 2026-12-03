@@ -1,0 +1,16 @@
+{
+  "name": "@cota/verifier",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reads RedeemRequested events, applies rules V1-V7 and orders the simulated Pix payout.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8"
+  }
+}

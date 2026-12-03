@@ -1,0 +1,265 @@
+{
+  "comum": {
+    "app": "Cota no Pix",
+    "slogan": "Seu dólar, com seu Pix.",
+    "voltar": "Voltar",
+    "comoCalculamos": "Como calculamos"
+  },
+  "jornada": {
+    "inicio": {
+      "beneficios": ["Entre com o rosto", "Pague com Pix", "Acompanhe em dólar"],
+      "criarConta": "Criar conta",
+      "jaTenhoConta": "Já tenho conta",
+      "ajuda": "Como funciona"
+    },
+    "comoFunciona": {
+      "titulo": "Como funciona",
+      "texto": "Leva menos de 1 minuto:",
+      "passos": ["1 · Entre com Face ID", "2 · Pague com Pix", "3 · Receba suas cotas"],
+      "criarConta": "Criar minha conta"
+    },
+    "criarConta": {
+      "titulo": "Criar conta",
+      "texto": "Seu rosto é a sua chave. Não há senha para guardar.",
+      "rotuloEmail": "Seu e-mail",
+      "placeholderEmail": "nome@exemplo.com",
+      "termos": "Ao continuar, você aceita os Termos de uso e a Política de privacidade.",
+      "continuar": "Criar conta com Face ID",
+      "criando": "Criando sua conta…",
+      "erro": "Não foi possível criar a conta com Face ID. Tente de novo.",
+      "semSuporte": "Este aparelho não tem Face ID ou digital disponível. Use um celular com desbloqueio por rosto ou digital."
+    },
+    "entrar": {
+      "titulo": "Que bom te ver de novo",
+      "texto": "Entre com seu Face ID",
+      "continuar": "Entrar com Face ID",
+      "outroEmail": "Entrar com outro e-mail",
+      "entrando": "Entrando…",
+      "erro": "Não encontramos sua conta neste aparelho. Tente de novo ou crie uma conta.",
+      "semSuporte": "Este aparelho não tem Face ID ou digital disponível."
+    },
+    "investir": {
+      "titulo": "Onde você quer investir?",
+      "buscar": "Buscar moeda ou fundo",
+      "emDestaque": "Em destaque",
+      "moedas": "Moedas",
+      "umResultado": "1 resultado",
+      "resultados": "{n} resultados",
+      "semResultado": "Nenhum resultado para “{busca}”.",
+      "dica": "Confira o nome e tente novamente.",
+      "precoDe": "Preço de {ativo}: R$ {preco}"
+    },
+    "valor": {
+      "rotulo": "Quanto você quer investir?",
+      "recebe": "Você recebe {cotas} (US$ {valorCota} cada).",
+      "cambio": "Câmbio de hoje: R$ {cambio} por US$ 1, já com custos.",
+      "pagar": "Pagar com Pix",
+      "recebeAtivo": "Você recebe ≈ {quantidade} {ativo}.",
+      "precoHoje": "Preço de hoje: R$ {preco} por {unidade}, já com custos.",
+      "protecao": "Se o preço mudar mais de 1% até o Pix cair, nada é comprado e o valor volta para você.",
+      "limites": "De R$ 10,00 a R$ 50.000,00.",
+      "calculando": "Calculando…",
+      "indisponivel": "Não conseguimos calcular agora. Tente de novo em instantes.",
+      "criandoPix": "Gerando seu Pix…",
+      "erroPix": "Não conseguimos gerar o Pix agora. Tente de novo em instantes."
+    },
+    "pagar": {
+      "titulo": "Pague R$ {valor} com Pix",
+      "copiaECola": "Código copia e cola",
+      "vencimento": "Este Pix vence em 10 minutos.",
+      "abrirBanco": "Abrir app do banco",
+      "copiar": "Copiar código",
+      "copiado": "Código copiado"
+    },
+    "aguardando": {
+      "titulo": "Quase lá",
+      "texto": "Pode sair desta tela: nada se perde.",
+      "confirmando": "Confirmando seu Pix",
+      "pagamentoRecebido": "Pagamento recebido",
+      "cotasACaminho": "Cotas a caminho",
+      "cotasRegistradas": "Cotas registradas",
+      "pronto": "Pronto",
+      "tempo": "Tempo: {tempo}",
+      "pixRecebido": "Pix recebido",
+      "aguardandoPix": "Esperando seu Pix",
+      "comprando": "Comprando {ativo}"
+    },
+    "recibo": {
+      "sucesso": "Pronto! Suas {cotas} estão registradas.",
+      "vocePagou": "Você pagou",
+      "cotasRecebidas": "Cotas recebidas",
+      "valorCota": "Valor da cota",
+      "cambioUsado": "Câmbio usado",
+      "comprovante": "Comprovante",
+      "situacao": "Situação",
+      "situacaoConcluida": "Concluída",
+      "rede": "Rede",
+      "redeNome": "Base Sepolia",
+      "idPix": "ID do Pix",
+      "tempoTotal": "Tudo em {segundos} segundos",
+      "conferir": "Conferir registro público",
+      "verCotas": "Ver minhas cotas",
+      "recebeuAtivo": "Pronto! Você recebeu {quantidade} {ativo}.",
+      "voceRecebeu": "Você recebeu",
+      "precoMedio": "Preço médio",
+      "porUnidade": "R$ {preco} por {unidade}",
+      "verMoedas": "Ver minhas moedas",
+      "investirMais": "Investir de novo"
+    }
+  },
+  "resgate": {
+    "minhasCotas": {
+      "titulo": "Minhas cotas",
+      "valorHoje": "Valor hoje: US$ {usd} (cerca de R$ {brl})",
+      "valorCotaEm": "Valor da cota em {data}: US$ {valor}",
+      "historico": "Histórico",
+      "resgatar": "Resgatar",
+      "seguranca": "Segurança da conta"
+    },
+    "quantidade": {
+      "rotulo": "Quantas cotas quer resgatar?",
+      "recebe": "Você recebe cerca de R$ {valor}.",
+      "detalhe": "Valor da cota em {data}: US$ {valorCota}. Câmbio de saída: R$ {cambio} por US$ 1, já com custos.",
+      "revisar": "Revisar resgate"
+    },
+    "autorizar": {
+      "titulo": "Confira antes de confirmar",
+      "voceEstaAutorizando": "Você está autorizando:",
+      "soVoce": "Só você pode confirmar. Ninguém da equipe consegue fazer isso por você.",
+      "confirmar": "Confirmar com Face ID",
+      "cancelar": "Cancelar"
+    },
+    "acompanhar": {
+      "titulo": "Resgate em andamento",
+      "pedidoRecebido": "Pedido recebido",
+      "conferido": "Conferido",
+      "pixACaminho": "Pix a caminho",
+      "aviso": "O valor chega na sua conta cadastrada em instantes.",
+      "cotasResgatadas": "Cotas resgatadas",
+      "voceRecebe": "Você recebe",
+      "voltar": "Voltar para minhas cotas"
+    }
+  },
+  "seguranca": {
+    "titulo": "Segurança da conta",
+    "meusAparelhos": "Meus aparelhos",
+    "pessoasDeConfianca": "Pessoas de confiança",
+    "limiteDiario": "Limite diário",
+    "aumentarLimite": "Aumentar leva 24 horas",
+    "perdiCelular": "Perdi meu celular",
+    "recuperar": {
+      "titulo": "Perdeu o celular?",
+      "texto": "Suas moedas não ficam no celular. O seu acesso é o rosto ou a digital, guardado junto com a sua conta Google ou o seu iCloud.",
+      "passos": [
+        "1 · No celular novo, entre na mesma conta Google ou iCloud",
+        "2 · Abra o Cota no Pix e toque em Entrar",
+        "3 · Confirme com o rosto ou a digital: está tudo lá"
+      ],
+      "roubo": "Quem pegar o seu celular não entra sem o seu rosto ou a sua digital.",
+      "aviso": "Vai trocar de iPhone para Android, ou o contrário? O acesso não passa sozinho entre os dois. Nesse caso, ou se perder também a conta Google ou o iCloud, ainda não dá para recuperar a conta: ninguém consegue mexer nas suas moedas, nem nós. A recuperação com pessoas de confiança é o nosso próximo passo.",
+      "entrar": "Entrar no celular novo"
+    },
+    "novoLimite": {
+      "rotulo": "Novo limite por dia",
+      "aviso": "Por segurança, o novo limite vale daqui a 24 horas. Você recebe um aviso antes.",
+      "agendar": "Agendar novo limite"
+    }
+  },
+  "erros": {
+    "naoConfirmado": {
+      "titulo": "Não recebemos o pagamento",
+      "aviso": "Ainda não recebemos seu Pix. Nenhuma cota foi criada e nenhum valor foi cobrado.",
+      "tentar": "Tentar de novo",
+      "inicio": "Voltar ao início"
+    },
+    "redeLenta": {
+      "titulo": "Está demorando um pouco",
+      "aviso": "Seu pagamento está garantido. As cotas estão sendo registradas; avisamos aqui assim que terminar.",
+      "entendi": "Entendi"
+    },
+    "valorDiferente": {
+      "titulo": "O valor não confere",
+      "aviso": "O valor pago (R$ {pago}) foi diferente do combinado (R$ {combinado}). Nada foi criado e o valor volta para você.",
+      "devolucao": "Devolução",
+      "avisoSimples": "O valor pago foi diferente do combinado. Nada foi comprado e o valor volta para você."
+    },
+    "precoMudou": {
+      "titulo": "O preço mudou",
+      "aviso": "O preço mudou mais de 1% antes do Pix cair. Nada foi comprado e o valor volta para você."
+    },
+    "emAnalise": {
+      "titulo": "Estamos conferindo",
+      "aviso": "Seu pagamento está garantido. Nossa equipe está conferindo a compra e avisa você por aqui."
+    }
+  },
+  "detalhes": {
+    "_comentario": "Camada 'detalhes para curiosos': fora do lint de jargão, pode citar termos técnicos.",
+    "registroPublico": "As cotas ficam registradas em uma blockchain pública. O código do comprovante leva à transação no explorador público."
+  },
+  "moedas": {
+    "titulo": "Minhas moedas",
+    "saldo": "Seu saldo hoje",
+    "investimentos": "Seus investimentos",
+    "vazioTitulo": "Você ainda não tem investimentos",
+    "vazioTexto": "Escolha uma moeda ou a cota do fundo e pague com Pix.",
+    "investir": "Investir",
+    "historico": "Histórico",
+    "compra": "Compra de {ativo}",
+    "venda": "Venda de {ativo}",
+    "semInvestimentos": "Nenhum investimento no momento.",
+    "indisponivel": "Não conseguimos carregar seus investimentos agora. Tente de novo em instantes."
+  },
+  "ativo": {
+    "voceTem": "Você tem",
+    "valorHoje": "Valor hoje",
+    "precoHoje": "Preço de hoje: R$ {preco} por {unidade}",
+    "comprarMais": "Comprar mais",
+    "vender": "Vender",
+    "semSaldo": "Você ainda não tem {ativo}."
+  },
+  "venda": {
+    "rotulo": "Quanto {ativo} quer vender?",
+    "disponivel": "Você tem {quantidade}.",
+    "recebe": "Você recebe cerca de R$ {valor}.",
+    "venderTudo": "Vender tudo",
+    "revisar": "Revisar venda",
+    "calculando": "Calculando…",
+    "quantidadeInvalida": "Confira a quantidade: no máximo {quantidade}.",
+    "autorizarTitulo": "Confira antes de confirmar",
+    "fraseTitulo": "Frase de autorização",
+    "soVoce": "Só você pode confirmar. Ninguém da equipe consegue fazer isso por você.",
+    "confirmar": "Confirmar com Face ID",
+    "confirmando": "Confirmando…",
+    "cancelar": "Cancelar",
+    "erro": "Não conseguimos registrar a venda. Tente de novo.",
+    "andamentoTitulo": "Venda em andamento",
+    "pedidoRecebido": "Pedido recebido",
+    "vendido": "{ativo} vendido",
+    "pixACaminho": "Pix a caminho",
+    "pixEnviado": "Pix enviado",
+    "aviso": "O valor chega na sua conta cadastrada em instantes.",
+    "concluidaTitulo": "Venda concluída",
+    "concluida": "Pronto! R$ {valor} enviados por Pix para a sua conta cadastrada.",
+    "vendidoLinha": "Vendido",
+    "situacaoAndamento": "Em andamento",
+    "situacaoConcluida": "Pix enviado",
+    "idPixVolta": "ID do Pix de volta",
+    "voceRecebe": "Você recebe",
+    "voceRecebeu": "Você recebeu",
+    "voltar": "Voltar para minhas moedas",
+    "falhaTitulo": "A venda não foi feita",
+    "falhaPreco": "O preço mudou mais de 1% antes da confirmação. Nada foi vendido.",
+    "falhaGeral": "Nada foi vendido. Tente de novo em instantes.",
+    "rotuloCotas": "Quantas cotas quer vender?",
+    "preparando": "Preparando a venda…",
+    "cancelado": "Venda não confirmada. Nada foi vendido."
+  },
+  "visitante": {
+    "botao": "Testar sem criar conta",
+    "entrando": "Abrindo o modo visitante…",
+    "erro": "Não foi possível abrir o modo visitante agora. Tente de novo em instantes.",
+    "aviso": "Modo visitante: dinheiro fictício, Pix simulado e confirmação sem biometria, numa rede de teste.",
+    "sair": "Sair",
+    "confirmar": "Confirmar venda (modo visitante)"
+  }
+}
