@@ -12,8 +12,8 @@ window.CP_CONFIG = {
     desafio: "https://www.hacklabglina.com/#do-pix-a-cota-em-60-segundos",
     // PREENCHER: link público do app (ex.: https://cota-no-pix.vercel.app). Vazio esconde o botão.
     app: "",
-    // PREENCHER: link do vídeo no YouTube (watch?v=... ou youtu.be/...). Vazio mostra um aviso no lugar do player.
-    video: "",
+    // Link do vídeo no YouTube (watch?v=... ou youtu.be/...). Vazio mostra um aviso no lugar do player.
+    video: "https://youtu.be/FqF5i9Y9mw0",
   },
 
   // Nome, papel (opcional) e GitHub de cada integrante (1 a 4 pessoas).
