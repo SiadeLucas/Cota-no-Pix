@@ -1,0 +1,43 @@
+{
+  "name": "cota-no-pix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pix to tokenized fund shares in under 60 seconds — Hacklab Glina 2026, challenge 08 (fictitious data only).",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "scripts": {
+    "dev:web": "pnpm --filter @cota/web dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "forge:install": "node scripts/forge.mjs install",
+    "forge:build": "node scripts/forge.mjs build",
+    "forge:test": "node scripts/forge.mjs test",
+    "db:up": "docker compose up -d postgres",
+    "forge:test:fork": "node scripts/forge.mjs fork",
+    "forge:deploy:dry": "node scripts/forge.mjs deploy:dry",
+    "forge:fmt": "node scripts/forge.mjs fmt",
+    "keys:testnet": "node scripts/new-testnet-key.mjs",
+    "forge:deploy": "node scripts/forge.mjs deploy",
+    "forge:balance": "node scripts/forge.mjs balance",
+    "dev:api": "pnpm --filter @cota/api start",
+    "dev:pix": "pnpm --filter @cota/pix-sim start"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

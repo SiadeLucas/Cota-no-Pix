@@ -1,0 +1,20 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Foundry
+packages/contracts/out/
+packages/contracts/cache/
+packages/contracts/lib/
+packages/contracts/broadcast/
+
+# Secrets never go to git
+.env
+.env.*
+!.env.example
+
+# Testnet demo account keys created by the api (until passkey accounts)
+.data/

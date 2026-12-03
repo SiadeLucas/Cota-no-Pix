@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+site/
+video/
+packages/contracts/
+.next/
+dist/
+coverage/
