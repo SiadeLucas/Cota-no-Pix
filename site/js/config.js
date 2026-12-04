@@ -10,8 +10,8 @@ window.CP_CONFIG = {
     github: "https://github.com/SiadeLucas/Cota-no-Pix",
     codigo: "https://github.com/SiadeLucas/Cota-no-Pix/tree/main/apps",
     desafio: "https://www.hacklabglina.com/#do-pix-a-cota-em-60-segundos",
-    // PREENCHER: link público do app (ex.: https://cota-no-pix.vercel.app). Vazio esconde o botão.
-    app: "",
+    // Link público do app (demo no Railway). Vazio esconde o botão.
+    app: "https://cota-no-pix-production.up.railway.app/",
     // Link do vídeo no YouTube (watch?v=... ou youtu.be/...). Vazio mostra um aviso no lugar do player.
     video: "https://youtu.be/FqF5i9Y9mw0",
   },

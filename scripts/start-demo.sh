@@ -30,10 +30,11 @@ fi
 # Accounts, orders and sales (mount a persistent volume here).
 mkdir -p .data
 
+# Plain node processes (no pnpm or tsx launchers in between) keep the demo under 512 MB of RAM.
 web_port="${PORT:-3000}"
-PORT=4001 pnpm --filter @cota/pix-sim start &
-PORT=4000 pnpm --filter @cota/api start &
-PORT="$web_port" pnpm --filter @cota/web exec next start -p "$web_port" -H 0.0.0.0 &
+(cd apps/pix-sim && PORT=4001 exec node --import tsx src/index.ts) &
+(cd apps/api && PORT=4000 exec node --import tsx src/index.ts) &
+(cd apps/web && PORT="$web_port" exec node node_modules/next/dist/bin/next start -p "$web_port" -H 0.0.0.0) &
 
 # If any service stops, stop the container so the host restarts all of them.
 wait -n

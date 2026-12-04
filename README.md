@@ -6,6 +6,9 @@ Hacklab Glina 2026 · Desafio 08 ("Do Pix à cota em 60 segundos"). **Tudo aqui 
 
 ## Como testar (banca)
 
+- **Demo:** https://cota-no-pix-production.up.railway.app/
+- **Site:** https://siadelucas.github.io/Cota-no-Pix/
+
 1. Abra a demo no celular ou no computador e toque em **"Testar sem criar conta"**. Não precisa de cadastro nem de biometria.
 2. **Compra:** escolha um investimento, digite o valor e toque em **"Pagar com Pix"** → **"Abrir app do banco"** → **"Pagar"**. O recibo chega com o tempo total e o botão **"Conferir registro público"**, que abre a transação real na Basescan (Base Sepolia).
 3. **Venda:** em **"Ver minhas moedas"**, abra a moeda → **"Vender"** → valor → **"Revisar venda"**. Leia a frase em português e toque em **"Confirmar venda (modo visitante)"**. O Pix simulado volta em cerca de 2 segundos.
@@ -111,10 +114,10 @@ Sem essas variáveis, tudo funciona como antes (o banco abre em `localhost:4001`
 
 ## Demo pública
 
-A demo roda num único contêiner (`Dockerfile` + `scripts/start-demo.sh`): o app web fica na porta pública, e a API e o Pix simulado rodam por dentro, só no endereço local. No Railway (`railway.json`):
+A demo roda num único contêiner (`Dockerfile` + `scripts/start-demo.sh`): o app web fica na porta pública, e a API e o Pix simulado rodam por dentro, só no endereço local. Os três serviços rodam como processos `node` diretos e usam cerca de 250 MB de RAM, o que cabe no plano grátis do Railway (512 MB).
 
-- **Variáveis:** `ISSUER_PRIVATE_KEY` (chave só de testnet) e, se quiser outro RPC, `RPC_URL` (o padrão é `https://sepolia.base.org`). O endereço público vem de `RAILWAY_PUBLIC_DOMAIN`; o segredo do webhook é gerado a cada início.
-- **Volume** montado em `/app/.data`, para contas, pedidos e vendas sobreviverem a reinícios.
+- **Variáveis:** `ISSUER_PRIVATE_KEY` (chave só de testnet, com apenas o papel de emissor no `OnRampRouter`) e, se quiser outro RPC, `RPC_URL` (o padrão é `https://sepolia.base.org`). O segredo do webhook é gerado a cada início.
+- **Railway (`railway.json`):** o endereço público vem de `RAILWAY_PUBLIC_DOMAIN`. Um volume em `/app/.data` guarda contas, pedidos e vendas entre reinícios; sem ele, o modo visitante funciona igual.
 
 Para testar o mesmo contêiner localmente:
 
@@ -123,7 +126,7 @@ docker build -t cota-no-pix-demo .
 docker run --rm -p 3100:3000 --env-file .env -e WEB_BASE_URL=http://localhost:3100 cota-no-pix-demo
 ```
 
-O site (`site/`) é publicado no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
+O site (`site/`) é publicado no GitHub Pages (https://siadelucas.github.io/Cota-no-Pix/) pelo workflow `.github/workflows/pages.yml`.
 
 ## Site e vídeo
 
