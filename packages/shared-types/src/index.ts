@@ -1,6 +1,5 @@
 /**
  * Shared data contracts of Cota no Pix.
- * Spec: docs-site "Desafio 08 · Arquitetura & Contrato de Dados", section 4.
  */
 
 /** Monetary values are always decimal strings, never floats. */

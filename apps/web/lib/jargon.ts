@@ -2,7 +2,6 @@
  * Copy lints for the app texts (messages/pt-BR.json).
  *
  * 1. Jargon: the main journey must never show technical words.
- *    Spec: docs-site "Desafio 08 · 1. Experiência & Telas", section 4.
  * 2. Simulation wording: the app is presented as a real product; every
  *    "this is simulated" disclaimer lives in the video and the README only.
  */

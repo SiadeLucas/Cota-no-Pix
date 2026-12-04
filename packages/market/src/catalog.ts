@@ -1,7 +1,6 @@
 /**
  * Assets the app offers. The fund share is featured; coins are listed in alphabetical order,
  * without "recommended" labels (the app explains and executes, it does not recommend).
- * Spec: docs-site "Desafio 08 · 7. Mercado Cripto & DEX", section 2.
  */
 
 /** Keys of the deployed contracts (packages/contracts/deployments/base-sepolia.json). */

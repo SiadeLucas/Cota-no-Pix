@@ -51,4 +51,4 @@ O código deste repositório é nosso, sob a licença em [LICENSE](LICENSE). Aba
 
 ## Ferramentas usadas na produção (não fazem parte do código)
 
-Foundry (MIT/Apache-2.0), Docker, ArtCraft (FigCraft e FilmCraft), Playwright (Apache-2.0) e, no vídeo, a voz neural da Microsoft pelo `edge-tts` e a trilha gerada em código. A lista completa e a finalidade de cada ferramenta de IA estão na declaração de uso de IA da documentação do Desafio 08.
+Foundry (MIT/Apache-2.0), Docker, ArtCraft (FigCraft e FilmCraft), Playwright (Apache-2.0) e, no vídeo, a voz neural da Microsoft pelo `edge-tts` e a trilha gerada em código. A finalidade de cada ferramenta de IA e como verificamos o resultado estão na seção "Uso de IA" do [README](README.md#uso-de-ia).

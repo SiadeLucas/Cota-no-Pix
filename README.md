@@ -4,24 +4,32 @@
 
 Hacklab Glina 2026 · Desafio 08 ("Do Pix à cota em 60 segundos"). **Tudo aqui é fictício**: dados sintéticos, Pix simulado, custódia simulada e rede de teste (Base Sepolia). Nenhum investimento real é oferecido.
 
+## Como testar (banca)
+
+1. Abra a demo no celular ou no computador e toque em **"Testar sem criar conta"**. Não precisa de cadastro nem de biometria.
+2. **Compra:** escolha um investimento, digite o valor e toque em **"Pagar com Pix"** → **"Abrir app do banco"** → **"Pagar"**. O recibo chega com o tempo total e o botão **"Conferir registro público"**, que abre a transação real na Basescan (Base Sepolia).
+3. **Venda:** em **"Ver minhas moedas"**, abra a moeda → **"Vender"** → valor → **"Revisar venda"**. Leia a frase em português e toque em **"Confirmar venda (modo visitante)"**. O Pix simulado volta em cerca de 2 segundos.
+
+O vídeo pitch ([YouTube](https://youtu.be/FqF5i9Y9mw0)) mostra a mesma jornada no celular, com passkey real, em um take sem cortes de 22 s do primeiro toque ao recibo.
+
 ## Estrutura
 
-| Caminho                 | O que é                                                                              |
-| :---------------------- | :----------------------------------------------------------------------------------- |
-| `apps/web`              | Web App mobile-first (Next.js + Tailwind v4, tema exportado do FigCraft)             |
-| `apps/api`              | API: sessões WebAuthn, cobranças, webhook Pix, máquina de estados e recibos          |
-| `apps/pix-sim`          | PSP Pix simulado (DEMO) + banco simulado + Modo Caos                                 |
-| `apps/issuer-worker`    | Consome a outbox e emite cotas com `mintFor(issuanceId)`                             |
-| `apps/verifier`         | Lê `RedeemRequested`, aplica as regras V1–V7 e ordena o Pix de saída                 |
-| `packages/intent-text`  | Frase de autorização em português + `textHash` ("o que você lê é o que você assina") |
-| `packages/shared-types` | Contratos de dados compartilhados                                                    |
-| `packages/contracts`    | Contratos Solidity (Foundry)                                                         |
-| `site/`                 | Site do projeto, com simulador que roda só no navegador (HTML, CSS e JS, sem build)  |
-| `video/`                | Vídeo pitch final (`cota-no-pix-pitch.mp4`, 2:46), também no YouTube                 |
+| Caminho                 | O que é                                                                                                      |
+| :---------------------- | :----------------------------------------------------------------------------------------------------------- |
+| `apps/web`              | Web App mobile-first (Next.js + Tailwind v4, tema exportado do FigCraft)                                     |
+| `apps/api`              | API: sessões WebAuthn, cobranças, webhook Pix, máquina de estados e recibos                                  |
+| `apps/pix-sim`          | PSP Pix simulado (DEMO): cobranças, página do banco simulado e webhook com HMAC                              |
+| `apps/issuer-worker`    | Esqueleto do serviço de emissão; hoje a compra on-chain (`settleBuy`) roda na API (`apps/api/src/issuer.ts`) |
+| `apps/verifier`         | Esqueleto do verificador; hoje a conferência do evento da venda roda na API (`apps/api/src/sales.ts`)        |
+| `packages/intent-text`  | Frase de autorização em português + `textHash` ("o que você lê é o que você assina")                         |
+| `packages/shared-types` | Contratos de dados compartilhados                                                                            |
+| `packages/contracts`    | Contratos Solidity (Foundry)                                                                                 |
+| `site/`                 | Site do projeto, com simulador que roda só no navegador (HTML, CSS e JS, sem build)                          |
+| `video/`                | Vídeo pitch final (`cota-no-pix-pitch.mp4`, 2:46), também no YouTube                                         |
 
 ## Como rodar
 
-Requisitos: Node 22+, Corepack (pnpm) e Docker (para Postgres e Foundry).
+Requisitos: Node 22+, Corepack (pnpm) e Docker (para o Foundry).
 
 ```powershell
 corepack enable pnpm --install-directory "$env:APPDATA\npm"   # se o pnpm não estiver no PATH
@@ -44,7 +52,7 @@ pnpm forge:test:fork  # contra a Uniswap V3 oficial num fork da Base Sepolia (RP
 pnpm forge:deploy:dry # simula o deploy completo do mercado (sem chave, sem gravar endereços)
 ```
 
-Banco local: `pnpm db:up` (Postgres em `localhost:5432`, credenciais só de desenvolvimento em `docker-compose.yml`).
+Os dados do app (contas, pedidos e vendas) ficam em arquivos JSON em `.data/`, fora do git. O `docker-compose.yml` (`pnpm db:up`) sobe um Postgres local que o app ainda não usa.
 
 ### App completo (Pix → compra on-chain e venda → Pix na Base Sepolia)
 
@@ -112,6 +120,25 @@ python -m http.server 5173 --directory site   # http://localhost:5173
 O vídeo pitch está no YouTube (https://youtu.be/FqF5i9Y9mw0) e em [`video/cota-no-pix-pitch.mp4`](video/cota-no-pix-pitch.mp4).
 
 Componentes de terceiros e licenças: [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Limitações
+
+- **Tudo é demonstração:** Pix simulado (sem banco real), real e dólar digitais fictícios emitidos pelos nossos contratos e rede de teste (Base Sepolia).
+- **Gás:** a API faz o papel de bundler (ERC-4337) e paga o gás da rede. Em produção, um bundler + paymaster de terceiros assume esse papel sem mudar a conta nem os contratos.
+- **Modo visitante:** a passkey do visitante é uma chave de software guardada pela API, para a banca testar sem biometria. Contas reais só confirmam com a passkey do próprio celular.
+- **Serviços separados:** `apps/issuer-worker` e `apps/verifier` são esqueletos; a compra on-chain e a conferência da venda rodam dentro da API.
+- **Persistência:** contas, pedidos e vendas ficam em arquivos JSON (`.data/`), não em banco de dados.
+- **Segurança da conta:** a tela "Perdi o celular" explica a recuperação pela conta Google ou iCloud. Pessoas de confiança (guardiões) e limite diário ainda não estão implementados.
+- **Passkey real:** testada no emulador Android (Pixel com Google Play) e com a passkey de software dos testes de ponta a ponta.
+
+## Uso de IA
+
+| Ferramenta                                          | Onde foi usada                                                  | Como verificamos                                                                                                      |
+| :-------------------------------------------------- | :-------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+| Claude Code (Anthropic)                             | Apoio em código, testes, textos do app, site e roteiro do vídeo | Revisão do time, CI (lint, tipos, testes unitários, fuzz e invariantes dos contratos) e execução real na Base Sepolia |
+| `edge-tts`, voz `pt-BR-FranciscaNeural` (Microsoft) | Narração do vídeo pitch                                         | Roteiro escrito e revisado pelo time; legendas conferidas com a fala                                                  |
+
+O resto foi feito sem IA generativa: telas e quadros no FigCraft, montagem no FilmCraft, trilha sonora gerada em código e takes gravados no emulador Android.
 
 ## Segredos
 

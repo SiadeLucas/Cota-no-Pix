@@ -2,7 +2,7 @@
   "name": "@cota/pix-sim",
   "version": "0.1.0",
   "private": true,
-  "description": "Simulated Pix provider (DEMO): charges, simulated bank page, HMAC webhooks and chaos mode.",
+  "description": "Simulated Pix provider (DEMO): charges, simulated bank page and HMAC webhooks.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env src/index.ts",
