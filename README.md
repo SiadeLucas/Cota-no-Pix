@@ -109,6 +109,22 @@ $env:PIX_PUBLIC_URL = "http://localhost:3000"; pnpm dev:api                     
 
 Sem essas variáveis, tudo funciona como antes (o banco abre em `localhost:4001`). O vídeo pitch usa esse modo no emulador (`adb reverse tcp:3000 tcp:3000`).
 
+## Demo pública
+
+A demo roda num único contêiner (`Dockerfile` + `scripts/start-demo.sh`): o app web fica na porta pública, e a API e o Pix simulado rodam por dentro, só no endereço local. No Railway (`railway.json`):
+
+- **Variáveis:** `ISSUER_PRIVATE_KEY` (chave só de testnet) e, se quiser outro RPC, `RPC_URL` (o padrão é `https://sepolia.base.org`). O endereço público vem de `RAILWAY_PUBLIC_DOMAIN`; o segredo do webhook é gerado a cada início.
+- **Volume** montado em `/app/.data`, para contas, pedidos e vendas sobreviverem a reinícios.
+
+Para testar o mesmo contêiner localmente:
+
+```powershell
+docker build -t cota-no-pix-demo .
+docker run --rm -p 3100:3000 --env-file .env -e WEB_BASE_URL=http://localhost:3100 cota-no-pix-demo
+```
+
+O site (`site/`) é publicado no GitHub Pages pelo workflow `.github/workflows/pages.yml`.
+
 ## Site e vídeo
 
 O site fica em `site/` e não precisa de build:

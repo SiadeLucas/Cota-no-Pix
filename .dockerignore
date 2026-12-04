@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+coverage
+.data
+.env
+.env.*
+site
+video
+packages/contracts/out
+packages/contracts/cache
+packages/contracts/lib
+packages/contracts/broadcast
