@@ -78,6 +78,25 @@ node scripts/e2e-buy.mjs bitcoin 510.00
 pnpm --filter @cota/api exec tsx scripts/e2e-sell.ts bitcoin 510.00     # 3º argumento "2": vende em duas partes
 ```
 
+### Casos de falha testados
+
+Nenhum deles vira sucesso silencioso (`pnpm test`; arquivos em `apps/api/src` e `apps/pix-sim/src`):
+
+| Caso                                                 | O que acontece                                                                 | Teste                                |
+| :--------------------------------------------------- | :----------------------------------------------------------------------------- | :----------------------------------- |
+| Webhook repetido, inclusive 20 iguais ao mesmo tempo | Compra uma vez só; o mesmo Pix (`endToEndId`) nunca emite cotas duas vezes     | `orders.test.ts`                     |
+| Assinatura do webhook inválida                       | Recusado (HMAC)                                                                | `orders.test.ts`                     |
+| Valor diferente do cobrado                           | Rejeitado, nada é comprado                                                     | `orders.test.ts`                     |
+| Pix vencido                                          | O banco simulado recusa o pagamento                                            | `pix-sim/src/server.test.ts`         |
+| Webhook antes do pedido, ou que nunca chega          | Aceito quando o pedido existe; a API consulta o PSP e reconcilia               | `orders.test.ts`                     |
+| Segundo Pix para um pedido já concluído              | Guardado para revisão, não descartado                                          | `orders.test.ts`                     |
+| Rede indisponível                                    | Tenta de novo; se não volta, o pedido vai para revisão em vez de sucesso       | `orders.test.ts`                     |
+| Transação revertida ou preço fora da proteção de 1%  | Pedido rejeitado, sem reenviar; na venda, nada é pago                          | `orders.test.ts`, `sales.test.ts`    |
+| Reinício do servidor no meio da compra               | Retoma pedidos em `PAID` e `ISSUING`, reconciliando com a transação já enviada | `orders.test.ts`, `snapshot.test.ts` |
+| Pix de volta falha depois da venda                   | Tenta de novo sem pagar duas vezes                                             | `sales.test.ts`                      |
+
+Nos contratos, testes unitários, de fuzz e invariantes (`packages/contracts/test`) garantem, entre outros, que o mesmo `issuanceId` nunca compra duas vezes.
+
 Resultado medido em 30/11/2026:
 
 - **Compra:** Bitcoin, cota do fundo e Ethereum entregues em **~2 s** do pedido ao recibo (compra on-chain em ~1 s). Jornada completa no navegador, do toque em "Criar conta" ao recibo, em **37 s**. No vídeo pitch, com a conta já criada, **22 s** do primeiro toque ao recibo, em um take sem cortes.

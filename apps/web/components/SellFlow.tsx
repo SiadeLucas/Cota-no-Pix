@@ -22,8 +22,13 @@ interface Props {
   visitor?: boolean;
 }
 
+/** A ready quote keeps the amount it was made for: while a new amount waits for its quote,
+ * the previous one must not reach the sentence (its minimum would be for another amount). */
 type Quote =
-  { kind: "idle" } | { kind: "loading" } | { kind: "ready"; quote: SellQuote } | { kind: "error" };
+  | { kind: "idle" }
+  | { kind: "loading" }
+  | { kind: "ready"; quote: SellQuote; amount: string }
+  | { kind: "error" };
 
 function toInput(value: string): string {
   return value.replace(".", ",");
@@ -63,7 +68,7 @@ export function SellFlow({ asset, available, visitor = false }: Props) {
           signal: controller.signal,
         });
         if (!res.ok) throw new Error(String(res.status));
-        setQuote({ kind: "ready", quote: (await res.json()) as SellQuote });
+        setQuote({ kind: "ready", quote: (await res.json()) as SellQuote, amount });
       } catch {
         if (!controller.signal.aborted) setQuote({ kind: "error" });
       }
@@ -74,7 +79,8 @@ export function SellFlow({ asset, available, visitor = false }: Props) {
     };
   }, [asset.id, amount, valid]);
 
-  const ready = valid && quote.kind === "ready" ? quote.quote : undefined;
+  const ready =
+    valid && quote.kind === "ready" && quote.amount === amount ? quote.quote : undefined;
 
   /** Renders the sentence and has the api build the sale it describes (same hash). */
   async function startReview() {
